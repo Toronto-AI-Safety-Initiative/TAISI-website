@@ -50,6 +50,7 @@
       { name: "Roger Grosse", photo: P + "grosse.webp", href: "https://www.cs.toronto.edu/~rgrosse/", note: "Computer Science" },
       { name: "David Duvenaud", photo: P + "duvenaud.webp", href: "https://www.cs.toronto.edu/~duvenaud/", note: "Computer Science" },
       { name: "Zhijing Jin", photo: P + "jin.webp", href: "https://zhijing-jin.com/", note: "Computer Science" },
+      { name: "Tim Rudner", photo: P + "rudner.webp", href: "https://timrudner.com/", note: "Statistics and Computer Science" },
       { name: "Yevgeny Liokumovich", photo: P + "liokumovich.webp", href: "https://www.math.toronto.edu/ylio/", note: "Mathematics" }
     ] },
     toronto: { name: "In Toronto", items: [
@@ -156,7 +157,7 @@
     if (it.shard) return '<img class="f-thumb shard" src="' + esc(it.shard) + '" alt="" loading="lazy">';
     if (it.photo) return '<img class="f-thumb round" src="' + esc(it.photo) + '" alt="" loading="lazy">';
     if (it.logo) return '<span class="f-thumb"><img src="' + esc(it.logo) + '" alt="" loading="lazy"></span>';
-    var isPerson = /^(Computer Science|Mathematics)$/.test(it.note || "");   // faculty get two initials
+    var isPerson = /^(Computer Science|Mathematics|Statistics and Computer Science)$/.test(it.note || "");   // faculty get two initials
     var initials = isPerson ? it.name.split(" ").map(function (w) { return w.charAt(0); }).slice(0, 2).join("") : it.name.charAt(0);
     return '<span class="f-thumb letter" aria-hidden="true">' + esc(initials) + "</span>";
   }
