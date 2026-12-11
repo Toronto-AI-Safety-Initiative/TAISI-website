@@ -495,7 +495,7 @@ a.f-item:hover .f-cta, .f-featured:hover .f-cta { text-decoration: underline; te
 .team-body { padding-bottom: 8px; }
 .team-group { margin-top: clamp(40px, 5vw, 64px); }
 .team-sub { margin: 0 0 24px; font-size: var(--fs-h4); line-height: 1.3; }
-.team, .team-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 36px 24px; }
+.team, .team-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 32px 20px; }
 @media (max-width: 1000px) { .team, .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .team, .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } }
 .person { position: relative; isolation: isolate; }
