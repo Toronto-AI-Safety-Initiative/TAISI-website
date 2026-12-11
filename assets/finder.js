@@ -66,7 +66,8 @@
       { name: "ERA Fellowship", logo: R + "era.png", href: "https://erafellowship.org/fellowship", note: "Ten weeks in Cambridge, UK." },
       { name: "LASR Labs", logo: R + "lasr.png", href: "https://www.lasrlabs.org/", note: "Thirteen weeks in London, for ML engineers." },
       { name: "Pivotal Research Fellowship", logo: L + "pivotal.png", href: "https://www.pivotal-research.org/fellowship", note: "Fifteen weeks in London." },
-      { name: "MARS", logo: R + "mars.png", href: "https://www.caish.org/mars", note: "Part-time team research for students." }
+      { name: "MARS", logo: R + "mars.png", href: "https://www.caish.org/mars", note: "Part-time team research for students." },
+      { name: "PIBBSS Fellowship", logo: R + "pibbss.png", href: "https://princint.ai/programs/fellowship/", note: "For people moving in from other fields." }
     ] },
     bootcamps: { name: "Engineering bootcamps", items: [
       { name: "ARENA", logo: R + "arena.png", href: "https://www.arena.education/", note: "Four to five weeks of ML engineering, London." },
@@ -91,11 +92,9 @@
       { name: "Import AI", logo: R + "importai.png", href: "https://importai.substack.com/", note: "Weekly roundup of AI research." },
       { name: "Transformer", logo: R + "transformer.png", href: "https://www.transformernews.ai/", note: "Weekly AI policy and safety news." }
     ] },
-    experienced: { name: "Programs for experienced people", items: [
+    generalist: { name: "Generalist and strategy", items: [
       { name: "Astra Fellowship", logo: L + "constellation.png", href: "https://constellation.org/programs/astra", note: "Five months, fully funded, Berkeley." },
-      { name: "PIBBSS Fellowship", logo: R + "pibbss.png", href: "https://princint.ai/programs/fellowship/", note: "For people moving in from other fields." },
-      { name: "Generator Residency", logo: R + "generator.svg", href: "https://generatorresidency.org/", note: "Twelve weeks to launch a project." },
-      { name: "BlueDot Impact", logo: L + "bluedot.png", href: "https://bluedot.org/courses", note: "Free part-time online courses." }
+      { name: "Generator Residency", logo: R + "generator.svg", href: "https://generatorresidency.org/", note: "Twelve weeks to launch a project." }
     ] },
     career: { name: "Career support", items: [
       { name: "80,000 Hours advising", logo: L + "80k-icon.png", href: "https://80000hours.org/speak-with-us/", note: "A free call about working on AI risk." },
@@ -129,11 +128,11 @@
     "new": { title: "Start here", featured: INTRO, after: BOOK,
       groups: [G.courses, G.read, G.community] },
     "deeper": { title: "Going deeper", featured: [MENTOR_INTEREST, APPLY], after: BOOK,
-      groups: [G.uoft, G.toronto, G.taisi, G.research, G.bootcamps, G.hackathons, G.policy, G.discuss, G.community] },
+      groups: [G.uoft, G.toronto, G.taisi, G.research, G.generalist, G.bootcamps, G.hackathons, G.policy, G.discuss, G.community] },
     "faculty": { title: "Work with TAISI", featured: BOOK_FACULTY,
       groups: [G.colleagues] },
     "pro": { title: "For working professionals", featured: TL_EVENTS,
-      groups: [G.experienced, G.career, { name: G.community.name, items: G.community.items,
+      groups: [G.research, G.generalist, G.policy, G.bootcamps, G.hackathons, G.courses, G.career, G.discuss, { name: G.community.name, items: G.community.items,
         note: "TAISI is no longer running intensives for working professionals. Keep an eye out for upcoming AI safety events and programs for professionals in Toronto." }] }
   };
 
@@ -300,7 +299,7 @@
     var list = [
       { name: "Get involved with TAISI", items: [INTRO, MENTOR_INTEREST, APPLY, BOOK] },
       G.courses, G.read, G.uoft, G.toronto, G.research, G.bootcamps, G.hackathons, G.policy,
-      G.experienced, G.career, G.discuss, G.community
+      G.generalist, G.career, G.discuss, G.community
     ].map(function (g) {
       return { name: g.name, items: g.items.filter(function (it) { var k = it.href || it.name; if (seen[k]) return false; seen[k] = true; return true; }) };
     }).filter(function (g) { return g.items.length; });
