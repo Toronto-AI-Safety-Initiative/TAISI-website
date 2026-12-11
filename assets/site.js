@@ -312,7 +312,7 @@
           done.scrollIntoView({ block: "center", behavior: "smooth" });
         })
         .catch(function (e) {
-          fail(e.message && e.message !== "Failed to save your details" ? e.message : "Something went wrong. Email us at joseph@taisi.ca instead.");
+          fail(e.message && e.message !== "Failed to save your details" ? e.message : "Something went wrong. Please email one of our execs instead.");
           button.disabled = false; button.textContent = label;
         });
     });
