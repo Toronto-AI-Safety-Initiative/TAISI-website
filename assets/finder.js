@@ -210,6 +210,10 @@
     var last = w.picks[w.picks.length - 1];
     if (last && last.result) {
       var r = RESULTS[last.result];
+      shown = {};
+      var listed = [].concat(r.featured || [], r.after || []);
+      r.groups.forEach(function (g) { listed = listed.concat(g.items); });
+      listed.forEach(function (it) { shown[it.href || it.name] = true; });
       stage.innerHTML = '<div class="f-result">' +
         '<h2 class="f-q">' + esc(r.title) + "</h2>" +
         (r.intro ? '<p class="f-intro">' + r.intro + "</p>" : "") +   // intro is trusted HTML written in RESULTS
@@ -228,13 +232,16 @@
             '<span class="f-arrow" aria-hidden="true">&rarr;</span></button>';
         }).join("") + "</div>" +
         (w.picks.length ? "" : '<a class="f-skip" href="#all-resources">Or skip to all resources <span aria-hidden="true">&darr;</span></a>');
+      shown = {};
     }
   }
 
+  var shown = {};   // keys (href or name) of everything the chosen path already lists
   function render(path) {
     var w = walk(path);
     renderTrail(w.picks);
     renderStage(w);
+    renderAll();
   }
 
   // The chosen tile lifts, floats up to its place in the breadcrumb and settles into the text there.
@@ -285,9 +292,12 @@
   render(location.hash === "#all-resources" ? [] : pathFromHash());
 
   // ---- every resource in one list, below the guide ----------------------------
-  var all = document.querySelector("[data-all-resources]");
-  if (all) {
+  // After someone picks a path, this list leaves out what that path already showed, so nothing repeats.
+  function renderAll() {
+    var all = document.querySelector("[data-all-resources]");
+    if (!all) return;
     var seen = {};
+    Object.keys(shown).forEach(function (k) { seen[k] = true; });
     var list = [
       { name: "Get involved with TAISI", items: [INTRO, MENTOR_INTEREST, APPLY, BOOK] },
       G.courses, G.read, G.uoft, G.toronto, G.research, G.bootcamps, G.hackathons, G.policy,
@@ -296,5 +306,7 @@
       return { name: g.name, items: g.items.filter(function (it) { var k = it.href || it.name; if (seen[k]) return false; seen[k] = true; return true; }) };
     }).filter(function (g) { return g.items.length; });
     all.innerHTML = list.map(group).join("");
+    var h = document.querySelector("#all-resources .h2");
+    if (h) h.textContent = Object.keys(shown).length ? "More resources" : "All resources";
   }
 })();
