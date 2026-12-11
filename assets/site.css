@@ -200,8 +200,8 @@ html.menu-open { overflow: hidden; }
 .timeline p { font-size: var(--fs-body); color: var(--body); }
 .timeline a, .talent a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--lilac); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .timeline a:hover { color: var(--purple); text-decoration-color: var(--purple); }
-.stakes { margin-top: 56px; text-align: center; display: grid; gap: 4px; }
-.stakes p { font: 400 var(--fs-statement)/1.45 var(--serif); color: var(--ink); }
+.stakes { margin-top: 56px; text-align: center; display: grid; gap: 18px; }
+.stakes p { font: 400 var(--fs-statement)/1.5 var(--serif); color: var(--ink); }
 .stakes p:last-child { color: var(--purple); }
 
 /* There are not enough people working on this */
