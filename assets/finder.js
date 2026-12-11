@@ -148,7 +148,8 @@
     }
     return { nodes: nodes, picks: picks };
   }
-  function pathFromHash() { return location.hash.replace(/^#/, "").split("/").filter(Boolean); }
+  // Only steps that exist in the tree count: #all-resources (from the skip link) or a stale link must not become part of a path.
+  function pathFromHash() { return walk(location.hash.replace(/^#/, "").split("/").filter(Boolean)).picks.map(function (p) { return p.id; }); }
   function isExternal(href) { return /^https?:/.test(href || "") || /^\/api\//.test(href || ""); }
 
   function thumb(it) {
@@ -262,6 +263,7 @@
     history.pushState(null, "", "#" + path.join("/"));
     render(path);
     var crumb = trail.querySelector('[data-crumb="' + (path.length - 1) + '"]');
+    if (!crumb) { ghost.remove(); return; }   // never leave a frozen tile on screen
     var to = crumb.getBoundingClientRect();
     crumb.style.opacity = "0";
     var anim = ghost.animate([
@@ -272,7 +274,9 @@
       el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" });
     });
     crumb.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 340, fill: "forwards" });
-    anim.onfinish = function () { crumb.style.opacity = ""; ghost.remove(); };
+    var cleanup = function () { crumb.style.opacity = ""; ghost.remove(); };
+    anim.onfinish = cleanup;
+    setTimeout(cleanup, 800);   // backup: finish events can arrive late or not at all (background tab, throttled frames)
   }
 
   root.addEventListener("click", function (e) {
