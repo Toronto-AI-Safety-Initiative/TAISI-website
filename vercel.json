@@ -53,6 +53,12 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/curriculums/:path*",
+      "destination": "https://dash.taisi.ca/curriculums/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
