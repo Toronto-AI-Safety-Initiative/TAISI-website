@@ -518,10 +518,10 @@ a.person-photo:hover img { transform: translateY(-3px); }
 .person-mail { flex-shrink: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); transition: color .15s, background-color .15s; }
 .person-mail:hover { color: var(--purple); background: var(--lilac-wash); }
 .person-mail svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.alumni { position: relative; overflow: hidden; margin-top: clamp(56px, 6vw, 88px); padding: clamp(72px, 8vw, 112px) 0; }
+.alumni { position: relative; overflow: hidden; margin-top: clamp(24px, 3vw, 40px); padding: clamp(40px, 5vw, 64px) 0; }
 .alumni-paint { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .7; pointer-events: none; }
 .alumni .wrap { position: relative; }
-.alumni .h2 { margin-bottom: 32px; }
+.alumni .h2 { margin: 0 0 28px; }
 .team-join { margin-top: clamp(32px, 4vw, 48px); font-size: var(--fs-small); color: var(--muted); }
 .about-note { padding-top: clamp(40px, 5vw, 64px); font-size: var(--fs-small); color: var(--muted); }
 
