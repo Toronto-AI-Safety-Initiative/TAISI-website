@@ -133,7 +133,6 @@
     "faculty": { title: "Work with TAISI", featured: BOOK_FACULTY,
       groups: [G.colleagues] },
     "pro": { title: "For working professionals", featured: TL_EVENTS,
-      intro: 'There&rsquo;s upcoming programming for AI safety professionals in Toronto. <a href="/interest/professionals?from=resources">Express interest</a> to stay notified.',
       groups: [G.experienced, G.career, { name: G.community.name, items: G.community.items,
         note: "TAISI is no longer running intensives for working professionals. Keep an eye out for upcoming AI safety events and programs for professionals in Toronto." }] }
   };
