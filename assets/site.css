@@ -658,3 +658,8 @@ img.hero-paint { background-position: 50% 100%; background-size: cover; }
 @media (max-width: 760px) { img.hero-paint { background-position: 42% 100%; } }
 img.talent-paint, img.alumni-paint { background-size: cover; }
 img.is-painted { background-image: none !important; }
+
+/* Home: more room between rows. Every gap on the home page comes from --section, so raising it here
+   widens them all evenly, including the padding inside the painted band. Other pages keep the base value. */
+.home { --section: clamp(100px, 11vw, 160px); }
+.home .talent-stage { padding: var(--section) 0; }
